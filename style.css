@@ -183,9 +183,17 @@ h2 span,
     transform: translateY(-3px);
 }
 
-.btn-outline {
+.btn-outline,
+.btn-secondary {
     border: 1px solid var(--border);
     color: var(--text);
+    background: transparent;
+}
+.btn-secondary:hover,
+.btn-outline:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-3px);
 }
 
 .btn-outline:hover {
@@ -197,6 +205,32 @@ h2 span,
     margin-top: 38px;
     font-size: 0.83rem;
     color: var(--muted);
+}
+
+/* Hero profile layout */
+.hero-content {
+    max-width: 1120px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 58px;
+}
+
+.hero-copy { flex: 1 1 0; min-width: 0; }
+.hero-photo-wrap {
+    flex: 0 0 310px;
+    width: 310px;
+    height: 390px;
+    border: 1px solid rgba(98,165,255,0.35);
+    border-radius: 22px;
+    padding: 8px;
+    background: linear-gradient(145deg, rgba(98,165,255,0.18), rgba(17,31,50,0.45));
+    box-shadow: 0 24px 70px rgba(0,0,0,0.28);
+}
+.hero-photo {
+    width: 100%; height: 100%; display: block;
+    object-fit: cover; object-position: center 35%;
+    border-radius: 16px;
 }
 
 /* About */
@@ -237,6 +271,32 @@ h2 span,
 
 .academic-card strong {
     color: var(--text);
+}
+.academic-entry {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+}
+.academic-entry:first-of-type { padding-top: 0; }
+.academic-entry p {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 0;
+}
+.academic-entry span {
+    color: var(--primary-light);
+    font-weight: 700;
+    font-size: 0.92rem;
+}
+.academic-note { margin: 17px 0 0 !important; font-size: 0.82rem !important; }
+.certificate-title { color: var(--text); }
+.certificate-title:hover { color: var(--primary); }
+.social-link {
+    display: inline-block;
+    margin: 22px 0 0 18px;
+    color: var(--primary);
+    font-size: 0.9rem;
+    font-weight: 700;
 }
 
 /* Projects */
@@ -471,6 +531,18 @@ h2 span,
         min-height: 600px;
     }
 
+    .hero-content {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 32px;
+    }
+    .hero-photo-wrap {
+        width: min(250px, 72vw);
+        height: 300px;
+        flex-basis: auto;
+        align-self: center;
+    }
+
     .hero h1 {
         letter-spacing: -1.5px;
     }
@@ -562,4 +634,13 @@ h2 span,
     .gallery-card a {
         height: 200px;
     }
+}
+
+
+/* Responsive certificate gallery layout */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 24px;
+    margin-top: 35px;
 }
